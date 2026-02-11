@@ -19,7 +19,9 @@ class UrlController extends Controller
             'url' => 'required|url'
         ]);
 
-        $shortCode = Str::random(6);
+        do {
+            $shortCode = Str::random(6);
+        } while (ShortUrl::where('short_code', $shortCode)->exists());
 
         $short = ShortUrl::create([
             'original_url' => $request->url,

@@ -13,6 +13,116 @@
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .bg-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .bg-bubble:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .bg-bubble:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 70%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+        
+        .bg-bubble:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 40%;
+            left: 5%;
+            animation-delay: 4s;
+        }
+        
+        .bg-bubble:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 70%;
+            animation-delay: 6s;
+        }
+        
+        .bg-bubble:nth-child(5) {
+            width: 70px;
+            height: 70px;
+            top: 80%;
+            left: 30%;
+            animation-delay: 8s;
+        }
+        
+        .bg-bubble:nth-child(6) {
+            width: 90px;
+            height: 90px;
+            top: 50%;
+            left: 90%;
+            animation-delay: 10s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px) scale(1.1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translateY(-40px) translateX(-10px) scale(0.9);
+                opacity: 0.7;
+            }
+            75% {
+                transform: translateY(-20px) translateX(-5px) scale(1.05);
+                opacity: 0.4;
+            }
+        }
+        
+        /* Gradient Animation */
+        @keyframes gradientShift {
+            0% {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            }
+            25% {
+                background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            }
+            50% {
+                background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            }
+            75% {
+                background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            }
+            100% {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            }
+        }
+        
+        body {
+            animation: gradientShift 20s ease infinite;
         }
         .url-container {
             background: rgba(255, 255, 255, 0.95);
@@ -98,6 +208,15 @@
     </style>
 </head>
 <body class="d-flex align-items-center justify-content-center p-3">
+    <!-- Animated Background Elements -->
+    <div class="animated-bg">
+        <div class="bg-bubble"></div>
+        <div class="bg-bubble"></div>
+        <div class="bg-bubble"></div>
+        <div class="bg-bubble"></div>
+        <div class="bg-bubble"></div>
+        <div class="bg-bubble"></div>
+    </div>
 
     <div class="container">
         <div class="row justify-content-center">
